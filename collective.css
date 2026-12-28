@@ -246,3 +246,35 @@
   .epk-dialog-actions { width: 100%; justify-content: space-between; }
   .epk-image-scroll { padding: 5px; }
 }
+
+/* The homepage shows portraits cropped from the right-hand side of the
+   uniform EPK artwork. The original PNG remains untouched for the lightbox. */
+.artist-card .epk-preview.portrait-preview {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.epk-preview .epk-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border: 0;
+  transition: filter 180ms ease;
+}
+.epk-preview:hover .epk-portrait {
+  filter: brightness(1.07);
+}
+.portrait-preview .epk-expand {
+  right: 12px;
+  bottom: 12px;
+}
+.epk-image-scroll img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
