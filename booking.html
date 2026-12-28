@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11091d">
+  <meta name="description" content="Request a DJ for your next event from the Every Tuesday Deejays collective.">
+  <title>Booking Inquiry | EVERY TUESDAY DEEJAY COLLECTIVE</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./collective.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#booking">Skip to booking form</a>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="wordmark" href="./index.html" aria-label="Every Tuesday Deejay Collective, home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>EVERY TUESDAY <strong>DEEJAY COLLECTIVE</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a><a href="./mixes.html">SoundCloud</a><a href="./booking.html" aria-current="page" class="nav-book">Book a DJ <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="subhero">
+      <div class="shell">
+        <p class="eyebrow"><span></span> EVERY TUESDAY DEEJAY COLLECTIVE</p>
+        <h1>Book <span class="sub-chrome">a DJ.</span></h1>
+        <p>Tell us about your event. We'll help match the right sound and the right DJ to your occasion.</p>
+      </div>
+    </section>
+    <section id="booking" class="shell booking-layout">
+      <aside class="booking-side">
+        <p class="eyebrow"><span></span> Event inquiries</p>
+        <h2>Let's get<br>the party <em>started.</em></h2>
+        <p>Tell us about your event, choose your DJs, and share the sound you're looking for.</p>
+        <nav class="section-nav" aria-label="Form sections">
+          <a href="#contact">Client details</a>
+          <a href="#event">Event details</a>
+          <a href="#dj">DJ preferences</a>
+          <a href="#music">Music direction</a>
+          <a href="#production">Production &amp; budget</a>
+          <a href="#additional">Additional requests</a>
+        </nav>
+        <p class="side-note">Submitting an inquiry does not reserve a date. All bookings are subject to availability and confirmation.</p>
+      </aside>
+      <!-- Replace YOUR_FORM_ID with your Formspree form ID before going live. -->
+      <form id="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="New Every Tuesday Deejays inquiry">
+        <div class="trap" aria-hidden="true"><label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-heading">
+          <div><h2>Booking inquiry</h2><p>Fields marked <span class="required">*</span> are required.</p></div>
+          <span class="form-icon" aria-hidden="true">↘</span>
+        </div>
+        <noscript><p class="notice">JavaScript is needed to send this form and manage DJ selection. Please enable it.</p></noscript>
+        <p id="preview-notice" class="notice" hidden>Preview mode: this form is not connected yet. Your entries will not be sent.</p>
+
+        <section class="form-section" id="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title">Client details</h3>
+          <div class="fields">
+            <label>Point of contact <span class="required">*</span><input name="Point of contact" autocomplete="name" placeholder="First and last name" required></label>
+            <label>Guest of honor / Person of interest<input name="Guest of honor" placeholder="Person or organization"></label>
+            <label>Email address <span class="required">*</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Phone number <span class="required">*</span><input name="Phone number" type="tel" autocomplete="tel" placeholder="(555) 000-0000" required></label>
+          </div>
+        </section>
+
+        <section class="form-section" id="event" aria-labelledby="event-title">
+          <h3 id="event-title">Event details</h3>
+          <div class="fields">
+            <label>Type of event <span class="required">*</span>
+              <select name="Event type" required><option value="">Select event type</option><option>Birthday party</option><option>Wedding / reception</option><option>Corporate event</option><option>Private party</option><option>Nightclub / festival</option><option>Pool party</option><option>Other</option></select>
+            </label>
+            <label>Event date <span class="required">*</span><input name="Event date" id="event-date" type="date" required></label>
+            <label>DJ start time (local venue time) <span class="required">*</span><input name="DJ start time" type="time" required></label>
+            <label>How many hours? <span class="required">*</span>
+              <select name="Duration" required><option value="">Select duration</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>5 hours</option><option>6 hours</option><option>7+ hours</option><option>To be determined</option></select>
+            </label>
+            <label>Venue name<input name="Venue name" placeholder="Name of venue"></label>
+            <label>Estimated number of guests<input name="Estimated guests" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 100"></label>
+            <label class="full">Address of location <span class="required">*</span><textarea name="Venue address" rows="2" placeholder="Street address, city, state, ZIP code" autocomplete="street-address" required></textarea></label>
+          </div>
+          <fieldset>
+            <legend>Event environment</legend>
+            <div class="choices three">
+              <label class="choice"><input type="radio" name="Event environment" value="Indoor">Indoor</label>
+              <label class="choice"><input type="radio" name="Event environment" value="Outdoor">Outdoor</label>
+              <label class="choice"><input type="radio" name="Event environment" value="Both">Both</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="form-section" id="dj" aria-labelledby="dj-title">
+          <h3 id="dj-title">DJ preferences</h3>
+          <fieldset aria-describedby="dj-help dj-error">
+            <legend>Who would you like to book? <span class="required">*</span></legend>
+            <p class="help" id="dj-help">Choose one or more DJs, or select the first available DJ.</p>
+            <div class="choices two dj-choices">
+              <label class="choice dj-choice"><input type="checkbox" name="Preferred DJs" value="SIKROY" data-dj><span>SIKROY</span></label>
+              <label class="choice dj-choice"><input type="checkbox" name="Preferred DJs" value="ABC562" data-dj><span>ABC562</span></label>
+              <label class="choice dj-choice"><input type="checkbox" name="Preferred DJs" value="ADANONE" data-dj><span>ADANONE</span></label>
+              <label class="choice dj-choice"><input type="checkbox" name="Preferred DJs" value="Other DJ" id="other-dj" data-dj><span>Other DJ</span></label>
+              <label class="choice dj-choice first-available full"><input type="checkbox" name="Preferred DJs" value="First available DJ" id="first-available"><span>First available DJ <small>No specific preference</small></span></label>
+            </div>
+            <p id="dj-error" class="field-error" aria-live="polite" hidden>Choose at least one DJ or first available.</p>
+            <label id="other-dj-field" class="conditional" hidden>Which DJ? <span class="required">*</span><input name="Other DJ name" id="other-dj-name" placeholder="DJ name" disabled></label>
+          </fieldset>
+          <fieldset>
+            <legend>Performance preference <span class="required">*</span></legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" name="Performance preference" value="Solo DJ" required>Solo DJ</label>
+              <label class="choice"><input type="radio" name="Performance preference" value="B2B">Back-to-back (B2B)</label>
+              <label class="choice"><input type="radio" name="Performance preference" value="Multiple DJs">Multiple DJs / rotating sets</label>
+              <label class="choice"><input type="radio" name="Performance preference" value="Collective recommendation">Collective recommendation</label>
+            </div>
+          </fieldset>
+          <label>Additional DJ requests<textarea name="Additional DJ requests" rows="2" placeholder="Lineup requests, set times, or performance preferences"></textarea></label>
+        </section>
+
+        <section class="form-section" id="music" aria-labelledby="music-title">
+          <h3 id="music-title">Music direction</h3>
+          <fieldset>
+            <legend>Preferred genres</legend>
+            <div class="choices two genres">
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="House">House</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Techno">Techno</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Hip-Hop">Hip-Hop</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="R&amp;B / Soul">R&amp;B / Soul</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Latin House">Latin House</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Reggaeton">Reggaeton</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Disco / Funk">Disco / Funk</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Top 40 / Pop">Top 40 / Pop</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="EDM">EDM</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Rock / Alternative">Rock / Alternative</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="80s / 90s / 2000s">80s / 90s / 2000s</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Open format">Open format</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Drum &amp; Bass">Drum &amp; Bass</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Trance">Trance</label>
+              <label class="choice"><input type="checkbox" name="Preferred genres" value="Other">Other</label>
+            </div>
+          </fieldset>
+          <label>Playlist for musical references<textarea name="Reference playlists" rows="3" placeholder="Paste Spotify, Apple Music, SoundCloud or YouTube links (one per line)."></textarea></label>
+          <label>Must-play songs or artists<textarea name="Must-play music" rows="2" placeholder="List specific tracks, artists or special songs."></textarea></label>
+          <label>Genres, songs or artists to stay away from<textarea name="Do-not-play music" rows="3" placeholder="Tell us what you do not want to hear."></textarea></label>
+          <fieldset>
+            <legend>Explicit lyrics preference</legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" name="Explicit lyrics" value="Clean only">Clean music only</label>
+              <label class="choice"><input type="radio" name="Explicit lyrics" value="Explicit permitted">Explicit lyrics permitted</label>
+              <label class="choice"><input type="radio" name="Explicit lyrics" value="DJ discretion">DJ's discretion</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Desired atmosphere</legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" name="Atmosphere" value="Chill / Lounge">Chill / Lounge</label>
+              <label class="choice"><input type="radio" name="Atmosphere" value="Upscale / Sophisticated">Upscale / Sophisticated</label>
+              <label class="choice"><input type="radio" name="Atmosphere" value="High-energy dance party">High-energy dance party</label>
+              <label class="choice"><input type="radio" name="Atmosphere" value="Underground / Club">Underground / Club</label>
+              <label class="choice"><input type="radio" name="Atmosphere" value="Mixed throughout">Mixed throughout the event</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="form-section" id="production" aria-labelledby="production-title">
+          <h3 id="production-title">Production &amp; budget</h3>
+          <fieldset>
+            <legend>Equipment or services needed</legend>
+            <div class="choices two">
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="DJ equipment">DJ equipment</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Sound system / speakers">Sound system / speakers</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Subwoofers">Subwoofers</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Wireless microphone">Wireless microphone</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Dance floor lighting">Dance floor lighting</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="MC / announcements">MC / announcements</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Venue provides equipment">Venue provides equipment</label>
+              <label class="choice"><input type="checkbox" name="Equipment and services" value="Unsure">Unsure / consultation needed</label>
+            </div>
+          </fieldset>
+          <label>Estimated entertainment budget (USD)<input name="Budget" placeholder="e.g. $500–$800 or open to discussion"></label>
+        </section>
+
+        <section class="form-section" id="additional" aria-labelledby="additional-title">
+          <h3 id="additional-title">Additional requests</h3>
+          <label>Other information / special instructions<textarea name="Other information" rows="5" placeholder="Accommodations, special moments, access requirements, questions or anything else we should know."></textarea></label>
+          <label class="choice acknowledgment"><input type="checkbox" name="Booking acknowledgment" value="Accepted" required><span>I understand this is an inquiry, not a confirmed booking. Availability, pricing and terms must be agreed separately. <span class="required">*</span></span></label>
+          <p class="help">Your details will be sent to the booking team via Formspree so they can review and respond to your inquiry. Please do not include payment or other sensitive information.</p>
+          <button class="primary-button submit" id="submit-button" type="submit" disabled>Submit booking inquiry <span aria-hidden="true">↗</span></button>
+          <p class="status" id="status" role="status" aria-live="polite" tabindex="-1"></p>
+        </section>
+      </form>
+    </section>
+  </main>
+  <footer class="shell footer"><span>EVERY TUESDAY <strong>DEEJAY COLLECTIVE</strong></span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

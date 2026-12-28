@@ -40,7 +40,15 @@ function syncDJ(changed) {
 }
 
 [first, ...roster].forEach(input => input.addEventListener("change", () => syncDJ(input)));
-syncDJ();
+// A homepage artist card may preselect a requested roster DJ.
+const requestedDJ = new URLSearchParams(window.location.search).get("dj");
+const matchedDJ = roster.find(input => input.value === requestedDJ && input !== other);
+if (matchedDJ) {
+  matchedDJ.checked = true;
+  syncDJ(matchedDJ);
+} else {
+  syncDJ();
+}
 form.addEventListener("reset", () => setTimeout(() => {
   syncDJ();
   djError.hidden = true;
