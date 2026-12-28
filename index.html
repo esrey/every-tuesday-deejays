@@ -8,6 +8,7 @@
   <title>EVERY TUESDAY DEEJAY COLLECTIVE</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./collective.css">
+  <script src="./epk.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,15 +52,24 @@
       </div>
       <div class="artist-grid">
         <article class="artist-card">
-          <div class="artist-art sikroy-art" aria-hidden="true"><span>SR</span><i></i></div>
+          <a class="epk-preview" href="./assets/press-kits/SIKROY-EPK.png" data-epk-name="SIKROY" target="_blank" rel="noopener" aria-label="View SIKROY full artist press kit">
+            <img src="./assets/press-kits/SIKROY-EPK.png" alt="SIKROY electronic press kit" width="1122" height="1402" loading="lazy" decoding="async">
+            <span class="epk-expand">View press kit <span aria-hidden="true">⤢</span></span>
+          </a>
           <div class="artist-info"><h3>SIKROY</h3><p>House · Electronic · Open format</p><div class="artist-actions"><a href="./mixes.html#collective">Collective mixes ↗</a><a href="./booking.html?dj=SIKROY#dj">Book ↗</a></div></div>
         </article>
         <article class="artist-card">
-          <div class="artist-art abc-art" aria-hidden="true"><span>ABC<span>562</span></span><i></i></div>
+          <a class="epk-preview" href="./assets/press-kits/ABC562-EPK.png" data-epk-name="ABC562" target="_blank" rel="noopener" aria-label="View ABC562 full artist press kit">
+            <img src="./assets/press-kits/ABC562-EPK.png" alt="ABC562 electronic press kit" width="1122" height="1402" loading="lazy" decoding="async">
+            <span class="epk-expand">View press kit <span aria-hidden="true">⤢</span></span>
+          </a>
           <div class="artist-info"><h3>ABC562</h3><p>DJ · Collective member</p><div class="artist-actions"><a href="./mixes.html#collective">Collective mixes ↗</a><a href="./booking.html?dj=ABC562#dj">Book ↗</a></div></div>
         </article>
         <article class="artist-card">
-          <div class="artist-art adan-art" aria-hidden="true"><span>A<span>1</span></span><i></i></div>
+          <a class="epk-preview" href="./assets/press-kits/ADANONE-EPK.png" data-epk-name="ADANONE" target="_blank" rel="noopener" aria-label="View ADANONE full artist press kit">
+            <img src="./assets/press-kits/ADANONE-EPK.png" alt="ADANONE electronic press kit" width="1122" height="1402" loading="lazy" decoding="async">
+            <span class="epk-expand">View press kit <span aria-hidden="true">⤢</span></span>
+          </a>
           <div class="artist-info"><h3>ADANONE</h3><p>DJ · Collective member</p><div class="artist-actions"><a href="./mixes.html#collective">Collective mixes ↗</a><a href="./booking.html?dj=ADANONE#dj">Book ↗</a></div></div>
         </article>
       </div>
@@ -72,6 +82,18 @@
       <div class="cta-panel"><div><p class="eyebrow"><span></span> Private events · clubs · parties</p><h2>Bring the collective<br>to your event.</h2><p>Request a specific DJ, a B2B set or the first available artist.</p></div><a class="primary-button" href="./booking.html">Start a booking inquiry <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
+  <dialog id="epk-dialog" class="epk-dialog" aria-labelledby="epk-title">
+    <div class="epk-dialog-content">
+      <header class="epk-dialog-bar">
+        <h2 id="epk-title">Artist press kit</h2>
+        <div class="epk-dialog-actions">
+          <a id="epk-original" href="#" target="_blank" rel="noopener">Open full-size image ↗</a>
+          <button id="epk-close" type="button" aria-label="Close press kit" autofocus>Close <span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="epk-image-scroll"><img id="epk-image" alt=""></div>
+    </div>
+  </dialog>
   <footer class="shell footer"><span>EVERY TUESDAY <strong>DEEJAY COLLECTIVE</strong></span><nav aria-label="Footer navigation"><a href="./mixes.html">SoundCloud</a><a href="./booking.html">Booking</a></nav></footer>
 </body>
 </html>
