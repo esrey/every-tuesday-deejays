@@ -5,7 +5,8 @@
 // No passwords, tokens or private links belong in this public configuration.
 window.ETD_SOUNDCLOUD = [
   { id: "collective", name: "Every Tuesday sessions", mixes: [
-    { title: "Every Tuesday on SoundCloud", url: "https://soundcloud.com/sikroyesrey-everytuesday", profile: true }
+    { title: "Every Tuesday on SoundCloud", url: "https://soundcloud.com/sikroyesrey-everytuesday", profile: true },
+    { title: "Featured mixes", url: "https://on.soundcloud.com/QYTdMnl7P01YcszxWu", profile: true }
   ] },
   { id: "sikroy", name: "SIKROY", mixes: [] },
   { id: "abc562", name: "ABC562", mixes: [] },
